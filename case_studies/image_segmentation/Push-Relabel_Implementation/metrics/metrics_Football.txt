@@ -1,0 +1,85 @@
+======================================================================
+PUSH-RELABEL IMAGE SEGMENTATION - INDIVIDUAL METRICS
+======================================================================
+
+Image: Football.jpg
+Algorithm: Push-Relabel (FIFO variant)
+Time Complexity: O(V²E) with FIFO, O(V³) worst case
+Space Complexity: O(V + E)
+
+======================================================================
+IMAGE DETAILS:
+======================================================================
+
+Original dimensions: 686 × 683 pixels
+Resized dimensions: 80 × 79 pixels  
+Total pixels (after resize): 6,320
+Resize ratio: 1.3% of original
+
+======================================================================
+SEGMENTATION RESULTS:
+======================================================================
+
+Maximum flow value: 116,131
+Min-cut value: 116,131 (equals max-flow by theorem)
+Nodes on source side: 4,862
+
+Foreground pixels: 4,861 (76.9%)
+Background pixels: 1,459 (23.1%)
+
+======================================================================
+ALGORITHM PERFORMANCE:
+======================================================================
+
+Push operations: 470,605
+Relabel operations: 15,492,120
+Operations ratio: ~33 relabels per push
+
+Graph construction time: 0.158s
+Flow computation time: 65.284s
+Min-cut finding time: 0.008s
+Total processing time: 65.451s
+
+======================================================================
+GRAPH STRUCTURE:
+======================================================================
+
+Total nodes: 6,322 (6,320 pixels + source + sink)
+Total edges: 37,602
+  - Terminal edges: 12,640 (source ↔ pixels ↔ sink)
+  - Neighbor edges: 24,962 (pixel ↔ pixel)
+
+Average degree: ~11.9 edges per node
+Graph density: Dense (image grid structure)
+
+======================================================================
+PERFORMANCE ANALYSIS:
+======================================================================
+
+Pixels processed per second: ~97
+Average time per pixel: ~10.4ms
+Processing rate: 123 pixels/second (overall)
+
+Bottleneck: Large number of relabel operations
+Observation: Football image has complex boundaries requiring many height adjustments
+
+======================================================================
+COMPARISON NOTES:
+======================================================================
+
+Push-Relabel advantages:
+  ✓ No need to search for augmenting paths
+  ✓ Local push/relabel operations
+  ✓ Better suited for parallelization
+
+Push-Relabel challenges:
+  ✓ Many relabel operations on dense graphs
+  ✓ Higher memory usage for height labels
+  ✓ FIFO queue management overhead
+
+Image characteristics:
+  - Complex object boundaries (football players)
+  - High intensity variation
+  - Requires many local adjustments
+
+======================================================================

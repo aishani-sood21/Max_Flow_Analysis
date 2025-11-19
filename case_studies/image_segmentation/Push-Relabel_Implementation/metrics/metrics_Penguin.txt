@@ -1,0 +1,87 @@
+======================================================================
+PUSH-RELABEL IMAGE SEGMENTATION - INDIVIDUAL METRICS
+======================================================================
+
+Image: Penguin.jpg
+Algorithm: Push-Relabel (FIFO variant)
+Time Complexity: O(V²E) with FIFO, O(V³) worst case
+Space Complexity: O(V + E)
+
+======================================================================
+IMAGE DETAILS:
+======================================================================
+
+Original dimensions: 481 × 321 pixels
+Resized dimensions: 80 × 53 pixels  
+Total pixels (after resize): 4,240
+Resize ratio: 2.7% of original
+
+======================================================================
+SEGMENTATION RESULTS:
+======================================================================
+
+Maximum flow value: 288,708
+Min-cut value: 288,708 (equals max-flow by theorem)
+Nodes on source side: 2,909
+
+Foreground pixels: 2,908 (68.6%)
+Background pixels: 1,332 (31.4%)
+
+======================================================================
+ALGORITHM PERFORMANCE:
+======================================================================
+
+Push operations: 1,066,039
+Relabel operations: 6,255,626
+Operations ratio: ~5.9 relabels per push
+
+Graph construction time: 0.178s
+Flow computation time: 27.672s
+Min-cut finding time: 0.006s
+Total processing time: 27.856s
+
+======================================================================
+GRAPH STRUCTURE:
+======================================================================
+
+Total nodes: 4,242 (4,240 pixels + source + sink)
+Total edges: 25,174
+  - Terminal edges: 8,480 (source ↔ pixels ↔ sink)
+  - Neighbor edges: 16,694 (pixel ↔ pixel)
+
+Average degree: ~11.9 edges per node
+Graph density: Dense (image grid structure)
+
+======================================================================
+PERFORMANCE ANALYSIS:
+======================================================================
+
+Pixels processed per second: ~152
+Average time per pixel: ~6.6ms
+Processing rate: 152 pixels/second
+
+Bottleneck: Moderate relabel operations
+Observation: Penguin has clearer foreground/background separation
+
+======================================================================
+COMPARISON NOTES:
+======================================================================
+
+Performance compared to Football:
+  ✓ 2.35x faster (27.9s vs 65.5s)
+  ✓ Fewer pixels (67% of Football)
+  ✓ 2.48x more push operations
+  ✓ 2.48x fewer relabel operations
+
+Image characteristics:
+  - Clear penguin silhouette
+  - Good contrast between subject and background
+  - Simpler segmentation boundary
+  - Higher flow value due to contrast
+
+Algorithm behavior:
+  - More pushes indicate better flow paths
+  - Fewer relabels suggest clearer cut boundaries
+  - Better performance on well-defined objects
+
+======================================================================

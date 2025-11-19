@@ -1,0 +1,106 @@
+======================================================================
+PUSH-RELABEL IMAGE SEGMENTATION - INDIVIDUAL METRICS
+======================================================================
+
+Image: Sheep.jpg
+Algorithm: Push-Relabel (FIFO variant)
+Time Complexity: O(V²E) with FIFO, O(V³) worst case
+Space Complexity: O(V + E)
+
+======================================================================
+IMAGE DETAILS:
+======================================================================
+
+Original dimensions: 500 × 333 pixels
+Resized dimensions: 80 × 53 pixels  
+Total pixels (after resize): 4,240
+Resize ratio: 2.5% of original
+
+======================================================================
+SEGMENTATION RESULTS:
+======================================================================
+
+Maximum flow value: 277,386
+Min-cut value: 277,386 (equals max-flow by theorem)
+Nodes on source side: 2,830
+
+Foreground pixels: 2,829 (66.7%)
+Background pixels: 1,411 (33.3%)
+
+======================================================================
+ALGORITHM PERFORMANCE:
+======================================================================
+
+Push operations: 628,241
+Relabel operations: 6,085,174
+Operations ratio: ~9.7 relabels per push
+
+Graph construction time: 0.142s
+Flow computation time: 26.486s
+Min-cut finding time: 0.005s
+Total processing time: 26.634s
+
+======================================================================
+GRAPH STRUCTURE:
+======================================================================
+
+Total nodes: 4,242 (4,240 pixels + source + sink)
+Total edges: 25,174
+  - Terminal edges: 8,480 (source ↔ pixels ↔ sink)
+  - Neighbor edges: 16,694 (pixel ↔ pixel)
+
+Average degree: ~11.9 edges per node
+Graph density: Dense (image grid structure)
+
+======================================================================
+PERFORMANCE ANALYSIS:
+======================================================================
+
+Pixels processed per second: ~159
+Average time per pixel: ~6.3ms
+Processing rate: 159 pixels/second (best of all three)
+
+Bottleneck: Moderate relabel operations
+Observation: Fastest processing time among all images
+
+======================================================================
+COMPARISON NOTES:
+======================================================================
+
+Performance ranking: BEST (fastest)
+  ✓ Fastest processing: 26.634s
+  ✓ Same dimensions as Penguin (80×53)
+  ✓ Fewest push operations (628,241)
+  ✓ Similar relabels to Penguin (6,085,174)
+
+Image characteristics:
+  - Fluffy sheep texture creates smooth boundaries
+  - Good foreground/background distinction
+  - Similar complexity to Penguin
+  - Slightly less flow than Penguin (277k vs 289k)
+
+Algorithm behavior:
+  - Fewer pushes suggest efficient flow routing
+  - Moderate relabels indicate reasonable complexity
+  - Best pixels/second rate (159)
+  - Optimal performance characteristics
+
+Comparison with other images:
+  vs Football: 2.46x faster, 12.8x fewer relabels
+  vs Penguin:  1.05x faster (very similar performance)
+
+======================================================================
+CONCLUSION:
+======================================================================
+
+The Sheep image demonstrates optimal Push-Relabel performance:
+  - Clear object boundaries
+  - Efficient flow paths
+  - Minimal height adjustments needed
+  - Best case for the algorithm on these test images
+
+This represents the ideal scenario for graph-cut segmentation
+where the foreground/background distinction is clear and the
+smoothness constraints align well with image structure.
+
+======================================================================

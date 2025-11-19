@@ -1,0 +1,83 @@
+======================================================================
+PUSH-RELABEL IMAGE SEGMENTATION - METRICS REPORT
+======================================================================
+
+Algorithm: Push-Relabel (FIFO variant)
+Time Complexity: O(V²E) with FIFO, O(V³) worst case
+Space Complexity: O(V + E)
+Total images processed: 3
+
+INDIVIDUAL IMAGE RESULTS:
+----------------------------------------------------------------------
+
+Image: Football.jpg
+  Dimensions: 80 × 79
+  Total pixels: 6,320
+  Maximum flow: 116,131
+  Foreground: 4,861 pixels (76.9%)
+  Background: 1,459 pixels (23.1%)
+  Push operations: 470,605
+  Relabel operations: 15,492,120
+  Build time: 0.158s
+  Flow computation time: 65.284s
+  Cut finding time: 0.008s
+  Total time: 65.451s
+
+Image: Penguin.jpg
+  Dimensions: 80 × 53
+  Total pixels: 4,240
+  Maximum flow: 288,708
+  Foreground: 2,908 pixels (68.6%)
+  Background: 1,332 pixels (31.4%)
+  Push operations: 1,066,039
+  Relabel operations: 6,255,626
+  Build time: 0.178s
+  Flow computation time: 27.672s
+  Cut finding time: 0.006s
+  Total time: 27.856s
+
+Image: Sheep.jpg
+  Dimensions: 80 × 53
+  Total pixels: 4,240
+  Maximum flow: 277,386
+  Foreground: 2,829 pixels (66.7%)
+  Background: 1,411 pixels (33.3%)
+  Push operations: 628,241
+  Relabel operations: 6,085,174
+  Build time: 0.142s
+  Flow computation time: 26.486s
+  Cut finding time: 0.005s
+  Total time: 26.634s
+
+======================================================================
+SUMMARY STATISTICS:
+======================================================================
+
+Total pixels processed: 14,800
+Total processing time: 119.942s
+Average time per image: 39.981s
+Average flow computation time: 39.814s
+Total push operations: 2,164,885
+Total relabel operations: 27,832,920
+Average push operations per image: 721628
+Average relabel operations per image: 9277640
+
+======================================================================
+PERFORMANCE ANALYSIS:
+======================================================================
+
+Fastest: Sheep.jpg - 26.634s
+Slowest: Football.jpg - 65.451s
+Speed ratio: 2.46x
+
+Processing rate: 123 pixels/second
+
+======================================================================
+ALGORITHM ADVANTAGES:
+======================================================================
+
+✓ More efficient than Edmonds-Karp for dense graphs (image grids)
+✓ Better practical performance on large images
+✓ Local operations (push/relabel) allow better cache performance
+✓ Can be parallelized more easily than path-based algorithms
+✓ No need to repeatedly search for augmenting paths

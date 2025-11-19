@@ -1,0 +1,35 @@
+======================================================================
+  IMAGE SEGMENTATION METRICS - EDMONDS-KARP ALGORITHM (PYTHON)
+======================================================================
+
+Input Configuration:
+  Input image: ./../data/Penguin.jpg
+  Output image: ./output/Penguin_output.png
+  Smoothness: 50
+  Max dimension: 150
+
+Image Details:
+  Filename: Penguin.jpg
+  Dimensions: 150 × 100
+  Total pixels: 15,000
+
+Segmentation Results:
+  Maximum flow: 996392
+  Min-cut value: 996392 (by max-flow min-cut theorem)
+  Foreground pixels: 10,174 (67.8%)
+  Background pixels: 4,826 (32.2%)
+
+Performance Metrics:
+  Graph construction time: 3.597 seconds
+  Max-flow computation time: 77.978 seconds
+  Min-cut extraction time: 0.005 seconds
+  Total processing time: 81.584 seconds
+
+Graph Statistics:
+  Total nodes: 15,002 (pixels + source + sink)
+  Approximate edges: ~60,000
+  Edge types:
+    - Terminal edges: source→pixels and pixels→sink
+    - Neighbor edges: horizontal and vertical pixel connections
+
+======================================================================
